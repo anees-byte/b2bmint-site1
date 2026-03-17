@@ -69,18 +69,31 @@ img{max-width:100%;display:block}
 
 /* ===== CSS VARIABLES ===== */
 :root{
+  /* Brand Mints */
   --mint-primary:#3EB489;
   --mint-light:#C8F0DC;
   --mint-accent:#00E896;
-  --cream:#F7F3EB;
-  --cream-dark:#EDE8DC;
+  --mint-dim:rgba(62,180,137,0.18);
+  --mint-glow:rgba(0,232,150,0.22);
+  /* Base Surfaces */
+  --cream:#F4F0E8;
+  --cream-dark:#E8E3D8;
+  /* Hero & Dark Panel Surfaces */
+  --hero-bg:#1A3D2E;
+  --hero-panel:rgba(8,28,20,0.75);
+  --hero-panel-alt:rgba(14,48,34,0.65);
+  --hero-border:rgba(62,180,137,0.55);
+  --hero-border-strong:rgba(0,232,150,0.8);
+  /* Type */
   --ink:#1C1C1A;
   --ink-light:#3D3D38;
-  --warm-gray:#8A897F;
+  --warm-gray:#6E6D65;
+  --text-on-dark:#F4F0E8;
+  /* Accents */
   --gold:#C9973A;
-  --sky:#B8DFF0;
-  --butter:#F5E6A3;
-  --blush:#F2C4B0;
+  --sky:#8ACDE8;
+  --butter:#EDD876;
+  --blush:#E8A890;
 }
 
 /* ===== FONT VARIABLES ===== */
@@ -105,6 +118,7 @@ img{max-width:100%;display:block}
 /* ===== SECTION HEADER CENTERING (ABSOLUTE RULE) ===== */
 .section-header{text-align:center;margin-bottom:48px}
 .section-header .f-eye{margin-bottom:16px}
+.section-header .f-eye::before{content:'';display:block;width:36px;height:3px;background:var(--mint-accent);border-radius:2px;margin:0 auto 12px}
 .section-header .f-h2{margin-top:0}
 .section-header .f-body{margin-left:auto;margin-right:auto}
 
@@ -116,7 +130,7 @@ section{position:relative}
 body::after{
   content:'';position:fixed;inset:0;
   background:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity:0.022;pointer-events:none;z-index:99998;
+  opacity:0.018;pointer-events:none;z-index:99998;
 }
 
 /* ===== CURSOR ===== */
@@ -255,7 +269,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--mint-primary);outli
 
 /* ===== NAV ===== */
 .nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:var(--cream);padding:20px 0;transition:padding 0.3s ease-in-out,background 0.3s ease-in-out,box-shadow 0.3s ease-in-out}
-.nav.scrolled{padding:10px 0;background:rgba(247,243,235,0.93);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 rgba(28,28,26,0.07)}
+.nav.scrolled{padding:10px 0;background:rgba(244,240,232,0.93);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 rgba(28,28,26,0.07)}
 .nav-inner{display:flex;align-items:center;justify-content:space-between;max-width:1160px;margin:0 auto;padding:0 40px}
 .nav-logo{font-family:var(--font-primary);font-weight:700;font-size:22px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:1px;letter-spacing:-0.02em}
 .nav-leaf{display:inline-block}
@@ -276,49 +290,52 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--mint-primary);outli
 }
 
 /* ===== HERO ===== */
-.hero{background:var(--mint-primary);padding:140px 0 0;min-height:100vh;display:flex;flex-direction:column}
+.hero{background:var(--hero-bg);background-image:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(62,180,137,0.18) 0%,transparent 70%);padding:140px 0 0;min-height:100vh;display:flex;flex-direction:column}
 .hero-top{text-align:center;margin-bottom:48px}
-.hero-intro{font-family:var(--font-secondary);font-style:italic;font-weight:400;color:rgba(247,243,235,0.7);font-size:18px;line-height:1.78;margin-bottom:24px;max-width:520px;margin-left:auto;margin-right:auto}
+.hero-intro{font-family:var(--font-secondary);font-style:italic;font-weight:400;color:rgba(244,240,232,0.85);font-size:18px;line-height:1.78;margin-top:24px;max-width:520px;margin-left:auto;margin-right:auto}
 .hero h1{margin-left:auto;margin-right:auto}
 .hero h1 .line{display:block;opacity:0;transform:translateY(30px);animation:slideUp 0.7s cubic-bezier(0.16,1,0.3,1) forwards}
 .hero h1 .line:nth-child(1){animation-delay:0.1s}
 .hero h1 .line:nth-child(2){animation-delay:0.25s}
 .hero h1 .line:nth-child(3){animation-delay:0.4s}
 .hero h1 .line:nth-child(4){animation-delay:0.55s}
-.hero-sub{font-family:var(--font-secondary);font-weight:400;color:rgba(247,243,235,0.82);font-size:18px;line-height:1.78;max-width:520px;margin:32px auto 40px;opacity:0;animation:slideUp 0.7s cubic-bezier(0.16,1,0.3,1) forwards;animation-delay:0.7s}
-.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:center;opacity:0;animation:slideUp 0.7s cubic-bezier(0.16,1,0.3,1) forwards;animation-delay:0.85s}
-.hero-playbook{font-family:var(--font-secondary);font-style:italic;font-weight:400;font-size:14px;line-height:1.5;color:rgba(247,243,235,0.6);margin-top:16px;opacity:0;animation:slideUp 0.7s cubic-bezier(0.16,1,0.3,1) forwards;animation-delay:1s}
-.hero-playbook a{text-decoration:underline;text-underline-offset:3px;color:rgba(247,243,235,0.7);transition:color 0.2s ease-in-out}
-.hero-playbook a:hover{color:var(--cream)}
-.hero-eye{font-family:var(--font-primary);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:0.18em;color:rgba(247,243,235,0.55);margin-bottom:16px;opacity:0;animation:slideUp 0.7s cubic-bezier(0.16,1,0.3,1) forwards;animation-delay:0s}
+.hero-sub{font-family:var(--font-secondary);font-weight:400;color:rgba(244,240,232,0.9);font-size:19px;line-height:1.78;max-width:600px;margin:16px auto 0;opacity:0;animation:slideUp 0.7s cubic-bezier(0.16,1,0.3,1) forwards;animation-delay:0.7s}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:40px;opacity:0;animation:slideUp 0.7s cubic-bezier(0.16,1,0.3,1) forwards;animation-delay:0.85s}
+.hero-btn-primary{display:inline-block;padding:16px 36px;background:var(--mint-accent);color:var(--ink);border:2px solid var(--mint-accent);border-radius:3px;font-family:var(--font-primary);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:0.08em;text-decoration:none;box-shadow:0 0 20px var(--mint-glow);transition:all 0.2s ease-in-out}
+.hero-btn-primary:hover{animation:wobble 0.4s cubic-bezier(0.36,0.07,0.19,0.97) both}
+.hero-btn-secondary{display:inline-block;padding:14px 28px;background:transparent;border:1.5px solid rgba(244,240,232,0.5);border-radius:3px;font-family:var(--font-primary);font-weight:500;font-size:14px;color:var(--text-on-dark);text-decoration:none;transition:border-color 0.2s ease-in-out}
+.hero-btn-secondary:hover{border-color:var(--mint-accent)}
+.hero-eye{font-family:var(--font-primary);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:0.22em;color:var(--mint-accent);margin-bottom:16px;opacity:0;animation:slideUp 0.7s cubic-bezier(0.16,1,0.3,1) forwards;animation-delay:0s}
 
 /* ASTPE Animation */
 .astpe{max-width:1060px;margin:64px auto 0;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:0;align-items:center;opacity:0;animation:slideUp 1s cubic-bezier(0.16,1,0.3,1) forwards;animation-delay:1.1s;padding-bottom:80px}
-.astpe-col{background:rgba(247,243,235,0.06);border:1.5px solid rgba(247,243,235,0.2);border-radius:12px;padding:28px 24px}
-.astpe-col-label{font-family:var(--font-primary);font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:0.18em;color:rgba(247,243,235,0.5);text-align:center;margin-bottom:16px}
-.astpe-pill{background:rgba(247,243,235,0.1);border:1px solid rgba(247,243,235,0.2);border-radius:8px;padding:10px 16px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.astpe-col{background:var(--hero-panel);border:1.5px solid var(--hero-border);border-radius:12px;padding:28px 24px;box-shadow:0 4px 24px rgba(0,0,0,0.4),inset 0 0 0 1px rgba(62,180,137,0.1)}
+.astpe-col-label{font-family:var(--font-primary);font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:0.22em;color:var(--mint-accent);text-align:center;margin-bottom:16px}
+.astpe-pill{background:rgba(62,180,137,0.12);border:1px solid rgba(62,180,137,0.45);border-radius:8px;padding:10px 16px;display:flex;align-items:center;gap:10px;margin-bottom:10px;transition:background 0.2s ease,border-color 0.2s ease}
 .astpe-pill:last-child{margin-bottom:0}
-.astpe-pill-label{font-family:var(--font-primary);font-weight:500;font-size:14px;color:var(--cream)}
-.astpe-chip{background:rgba(247,243,235,0.12);border:1px solid rgba(247,243,235,0.2);border-radius:8px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.astpe-pill:hover{background:rgba(62,180,137,0.22);border-color:var(--mint-accent)}
+.astpe-pill-label{font-family:var(--font-primary);font-weight:600;font-size:14px;color:var(--text-on-dark)}
+.astpe-chip{background:rgba(62,180,137,0.12);border:1px solid rgba(62,180,137,0.45);border-radius:8px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;transition:background 0.2s ease,border-color 0.2s ease}
+.astpe-chip:hover{background:rgba(62,180,137,0.22);border-color:var(--mint-accent)}
 .astpe-chip:last-of-type{margin-bottom:0}
 .astpe-chip-left{display:flex;align-items:center;gap:10px}
-.astpe-chip-label{font-family:var(--font-primary);font-weight:600;font-size:14px;color:var(--cream)}
+.astpe-chip-label{font-family:var(--font-primary);font-weight:600;font-size:14px;color:var(--text-on-dark)}
 .astpe-chip-arrow{font-size:10px;color:var(--mint-accent)}
 .astpe-connector{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 8px;gap:4px}
-.astpe-connector-label{font-family:var(--font-primary);font-weight:600;font-size:9px;color:rgba(247,243,235,0.4);letter-spacing:0.12em;text-transform:uppercase}
-.astpe-engine{background:rgba(247,243,235,0.08);border:2px solid rgba(247,243,235,0.35);border-radius:16px;padding:32px 28px;box-shadow:0 0 40px rgba(0,232,150,0.15);min-width:280px;flex-shrink:0}
+.astpe-connector-label{font-family:var(--font-primary);font-weight:700;font-size:9px;color:var(--mint-accent);letter-spacing:0.15em;text-transform:uppercase}
+.astpe-engine{background:var(--hero-panel-alt);border:2px solid var(--hero-border-strong);border-radius:16px;padding:32px 28px;box-shadow:0 0 0 1px rgba(0,232,150,0.15),0 0 40px rgba(0,232,150,0.25),0 8px 32px rgba(0,0,0,0.5);min-width:280px;flex-shrink:0}
 .astpe-engine-brand{font-family:var(--font-primary);font-weight:700;font-size:11px;text-transform:uppercase;color:var(--mint-accent);letter-spacing:0.2em;text-align:center}
 .astpe-engine-title{font-family:var(--font-primary);font-weight:700;font-size:22px;color:var(--cream);text-align:center;margin-top:4px}
 .astpe-engine-svg{display:block;margin:24px auto;width:200px;height:200px}
 .astpe-engine-labels{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
-.astpe-engine-label{font-family:var(--font-primary);font-weight:600;font-size:10px;text-transform:uppercase;letter-spacing:0.12em;color:rgba(0,232,150,0.7);display:flex;align-items:center;gap:6px}
+.astpe-engine-label{font-family:var(--font-primary);font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:0.12em;color:var(--mint-accent);display:flex;align-items:center;gap:6px}
 .astpe-engine-label::before{content:'◉';color:var(--mint-accent)}
 .astpe-meter{margin-top:20px}
-.astpe-meter-text{font-family:var(--font-primary);font-weight:600;font-size:11px;color:rgba(247,243,235,0.6);text-align:right;margin-bottom:6px}
-.astpe-meter-track{background:rgba(247,243,235,0.1);border-radius:4px;height:6px;overflow:hidden}
-.astpe-meter-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--mint-primary),var(--mint-accent));animation:fill-bar 3s cubic-bezier(0.16,1,0.3,1) 1s both}
+.astpe-meter-text{font-family:var(--font-primary);font-weight:700;font-size:11px;color:var(--mint-accent);text-align:right;margin-bottom:6px}
+.astpe-meter-track{background:rgba(62,180,137,0.15);border:1px solid rgba(62,180,137,0.3);border-radius:4px;height:6px;overflow:hidden}
+.astpe-meter-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--mint-primary),var(--mint-accent));box-shadow:0 0 8px var(--mint-glow);animation:fill-bar 3s cubic-bezier(0.16,1,0.3,1) 1s both}
 .astpe-particles{position:relative;height:20px;width:80px;margin:0 auto}
-.astpe-particle{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--mint-accent);animation:flow-right 2s linear infinite}
+.astpe-particle{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--mint-accent);box-shadow:0 0 6px var(--mint-accent);animation:flow-right 2s linear infinite}
 .astpe-particle:nth-child(2){animation-delay:0.5s}
 .astpe-particle:nth-child(3){animation-delay:1s}
 .astpe-particle:nth-child(4){animation-delay:1.5s}
@@ -334,20 +351,20 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--mint-primary);outli
 /* ===== STATS STRIP ===== */
 .stats-strip{background:var(--ink);padding:24px 0}
 .stats-strip-inner{display:flex;justify-content:center;gap:0}
-.stat-strip-item{flex:1;display:flex;align-items:center;gap:16px;padding:0 32px;border-right:1px solid rgba(247,243,235,0.1)}
+.stat-strip-item{flex:1;display:flex;align-items:center;gap:16px;padding:0 32px;border-right:1px solid rgba(244,240,232,0.1)}
 .stat-strip-item:last-child{border-right:none}
 .stat-strip-icon{flex-shrink:0}
-.stat-strip-text{font-family:var(--font-secondary);font-weight:400;font-size:15px;color:var(--cream);line-height:1.6}
+.stat-strip-text{font-family:var(--font-secondary);font-weight:400;font-size:15px;color:var(--warm-gray);line-height:1.6}
 @media(max-width:900px){
   .stats-strip-inner{flex-direction:column;gap:16px;align-items:center}
-  .stat-strip-item{border-right:none;border-bottom:1px solid rgba(247,243,235,0.1);padding:16px 0;justify-content:center}
+  .stat-strip-item{border-right:none;border-bottom:1px solid rgba(244,240,232,0.1);padding:16px 0;justify-content:center}
   .stat-strip-item:last-child{border-bottom:none}
 }
 
 /* ===== TESTIMONIAL PULL ===== */
 .testi-pull{background:var(--mint-primary);padding:48px 40px;text-align:center}
-.testi-pull-quote{font-family:var(--font-secondary);font-weight:400;font-style:italic;font-size:clamp(18px,2vw,22px);line-height:1.55;color:var(--cream);max-width:780px;margin:0 auto 16px}
-.testi-pull-attr{font-family:var(--font-primary);font-weight:600;font-size:11px;color:rgba(247,243,235,0.65);letter-spacing:0.18em}
+.testi-pull-quote{font-family:var(--font-secondary);font-weight:500;font-style:italic;font-size:clamp(18px,2vw,22px);line-height:1.55;color:var(--cream);max-width:780px;margin:0 auto 16px}
+.testi-pull-attr{font-family:var(--font-primary);font-weight:600;font-size:11px;color:rgba(244,240,232,0.65);letter-spacing:0.15em;text-transform:uppercase}
 
 /* ===== PAIN SECTION ===== */
 .pain-sec{background:var(--cream);padding:120px 0}
@@ -398,7 +415,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--mint-primary);outli
 .case-header .f-h2{color:var(--cream);margin-top:16px;margin-bottom:12px}
 .case-header .f-body{color:var(--warm-gray);margin:0 auto}
 .case-stats{display:flex;justify-content:center;gap:0;flex-wrap:wrap;margin-bottom:48px}
-.case-stat{text-align:center;padding:0 32px;border-right:1px solid rgba(247,243,235,0.1)}
+.case-stat{text-align:center;padding:0 32px;border-right:1px solid rgba(244,240,232,0.1)}
 .case-stat:last-child{border-right:none}
 .case-stat .num{font-family:var(--font-primary);font-weight:700;font-size:clamp(36px,4vw,56px);color:var(--mint-accent);font-variant-numeric:tabular-nums;letter-spacing:-0.03em;line-height:1}
 .case-stat .lbl{font-family:var(--font-primary);font-weight:600;font-size:11px;color:var(--warm-gray);letter-spacing:0.18em;text-transform:uppercase;margin-top:4px}
@@ -409,7 +426,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--mint-primary);outli
 @media(max-width:768px){
   .case-sec{padding:80px 0}
   .case-stats{flex-direction:column;gap:24px}
-  .case-stat{border-right:none;border-bottom:1px solid rgba(247,243,235,0.1);padding:16px 0}
+  .case-stat{border-right:none;border-bottom:1px solid rgba(244,240,232,0.1);padding:16px 0}
   .case-stat:last-child{border-bottom:none}
 }
 
@@ -468,7 +485,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--mint-primary);outli
 /* ===== PROCESS ===== */
 .process-sec{background:var(--mint-primary);padding:120px 0}
 .process-header{text-align:center;margin-bottom:64px}
-.process-header .f-eye{color:rgba(247,243,235,0.55)}
+.process-header .f-eye{color:rgba(244,240,232,0.55)}
 .process-header .f-h2{color:var(--cream);margin-top:16px}
 .process-steps{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1fr;gap:0;align-items:start}
 .step-card{background:var(--cream);border-radius:4px;padding:44px 28px;text-align:center;position:relative}
@@ -551,10 +568,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--mint-primary);outli
 .founder-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .founder-list{margin:24px 0}
 .founder-list-item{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
-.founder-list-item p{font-family:var(--font-secondary);font-weight:400;font-size:17px;color:rgba(247,243,235,0.85);line-height:1.7}
+.founder-list-item p{font-family:var(--font-secondary);font-weight:400;font-size:17px;color:rgba(244,240,232,0.85);line-height:1.7}
 .founder-quote{background:var(--mint-primary);border-radius:4px;padding:32px;margin:32px 0}
 .founder-quote p{font-family:var(--font-secondary);font-weight:400;font-style:italic;font-size:22px;color:var(--cream);line-height:1.5;margin-bottom:12px}
-.founder-quote span{font-family:var(--font-primary);font-weight:600;font-size:11px;letter-spacing:0.18em;color:rgba(247,243,235,0.6)}
+.founder-quote span{font-family:var(--font-primary);font-weight:600;font-size:11px;letter-spacing:0.18em;color:rgba(244,240,232,0.6)}
 .founder-ill svg{width:100%;max-width:300px;height:auto;overflow:visible}
 @media(max-width:768px){
   .founder-sec{padding:80px 0}
@@ -565,11 +582,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--mint-primary);outli
 /* ===== FINAL CTA ===== */
 .final-cta-sec{background:var(--mint-primary);padding:120px 0;position:relative;overflow:hidden}
 .final-cta-inner{text-align:center;position:relative;z-index:1}
-.final-cta-inner .f-eye{color:rgba(247,243,235,0.55);margin-bottom:16px}
+.final-cta-inner .f-eye{color:rgba(244,240,232,0.55);margin-bottom:16px}
 .final-cta-inner .f-h2{font-family:var(--font-primary);font-weight:700;font-size:clamp(40px,5vw,72px);color:var(--cream);margin-bottom:20px;letter-spacing:-0.025em}
-.final-cta-inner .f-body{color:rgba(247,243,235,0.8);margin:0 auto 40px;max-width:520px}
+.final-cta-inner .f-body{color:rgba(244,240,232,0.8);margin:0 auto 40px;max-width:520px}
 .final-cta-ctas{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:24px}
-.final-cta-trust{font-family:var(--font-primary);font-weight:600;font-size:11px;color:rgba(247,243,235,0.6);letter-spacing:0.18em;text-transform:uppercase}
+.final-cta-trust{font-family:var(--font-primary);font-weight:600;font-size:11px;color:rgba(244,240,232,0.6);letter-spacing:0.18em;text-transform:uppercase}
 .botanical-bg{position:absolute;right:-60px;bottom:0;opacity:0.1;z-index:0;width:35%;max-width:400px}
 
 /* ===== BLOG ===== */
@@ -593,7 +610,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--mint-primary);outli
 .news-sec{background:var(--ink);padding:120px 0}
 .news-grid{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center}
 .news-form{display:flex;gap:12px;margin-top:24px}
-.news-input{flex:1;background:var(--ink-light);border:1.5px solid rgba(247,243,235,0.2);border-radius:3px;padding:14px 20px;color:var(--cream);font-family:var(--font-secondary);font-weight:400;font-size:16px}
+.news-input{flex:1;background:var(--ink-light);border:1.5px solid rgba(244,240,232,0.2);border-radius:3px;padding:14px 20px;color:var(--cream);font-family:var(--font-secondary);font-weight:400;font-size:16px}
 .news-input::placeholder{color:var(--warm-gray)}
 .news-btn{background:var(--mint-primary);color:var(--cream);border:2px solid var(--ink);box-shadow:2px 3px 0 var(--ink);border-radius:3px;padding:14px 24px;font-family:var(--font-primary);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:0.08em;white-space:nowrap}
 .news-btn:hover{animation:wobble 0.4s cubic-bezier(0.36,0.07,0.19,0.97) both}
@@ -650,7 +667,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--mint-primary);outli
 .footer-col-label{font-family:var(--font-primary);font-weight:600;font-size:11px;color:var(--warm-gray);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:20px}
 .footer-col a{display:block;font-family:var(--font-secondary);font-weight:400;font-size:15px;color:var(--warm-gray);margin-bottom:10px;line-height:1.6;transition:color 0.2s ease-in-out}
 .footer-col a:hover{color:var(--mint-accent)}
-.footer-bottom{border-top:1px solid rgba(247,243,235,0.07);padding:20px 0;display:flex;justify-content:space-between;align-items:center}
+.footer-bottom{border-top:1px solid rgba(244,240,232,0.07);padding:20px 0;display:flex;justify-content:space-between;align-items:center}
 .footer-bottom span,.footer-bottom a{font-family:var(--font-secondary);font-weight:400;font-size:13px;color:var(--warm-gray)}
 .footer-bottom a{margin-left:16px;transition:color 0.2s ease-in-out}
 .footer-bottom a:hover{color:var(--mint-accent)}
@@ -685,17 +702,17 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--mint-primary);outli
 <div class="container">
   <div class="hero-top">
     <p class="hero-eye">SAAS SEO AGENCY</p>
-    <p class="hero-intro">"You're not losing to better products. You're losing to brands AI already trusts."</p>
     <h1 class="f-hero">
       <span class="line">SaaS SEO That Builds</span>
       <span class="line"><span class="underline-word">Pipeline<svg class="ul-svg" viewBox="0 0 180 14" preserveAspectRatio="none" aria-hidden="true"><path class="draw-path" style="--len:320;--d:600ms" d="M2,10 C36,3 80,13 120,7 C155,2 165,12 178,8" stroke="var(--mint-accent)" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></span> In Google,</span>
       <span class="line">ChatGPT, & Every</span>
       <span class="line">Search That Matters.</span>
     </h1>
+    <p class="hero-intro">"You're not losing to better products. You're losing to brands AI already trusts."</p>
     <p class="hero-sub">Semantic architecture, topical authority, AI visibility, and content — engineered into one pipeline-driving system. We make your brand the source AI and Google cite, not just index.</p>
     <div class="hero-ctas">
-      <a href="https://calendly.com/hamid-b2bmint/30min" class="btn btn-cream f-btn" target="_blank" rel="noopener">Get a Free Consultation →</a>
-      <a href="#" class="btn btn-outline f-btn" style="font-weight:500;font-size:14px;letter-spacing:0.04em;text-transform:none">Grab the 90-Day SEO Playbook</a>
+      <a href="https://calendly.com/hamid-b2bmint/30min" class="hero-btn-primary" target="_blank" rel="noopener">Get a Free Consultation →</a>
+      <a href="#" class="hero-btn-secondary">Grab the 90-Day SEO Playbook</a>
     </div>
   </div>
   <!-- ASTPE Animation: The Authority Search-to-Pipeline Engine -->
@@ -703,7 +720,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--mint-primary);outli
     <!-- Column 1: Search Inputs -->
     <div class="astpe-col">
       <p class="astpe-col-label">SEARCH INPUTS</p>
-      <div class="astpe-pill"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="animation:pulse 3s ease-in-out infinite;flex-shrink:0"><circle cx="12" cy="12" r="9" stroke="rgba(247,243,235,0.6)" stroke-width="2" fill="none"/><path d="M7,12 A5,5 0 0,1 12,7" stroke="var(--blush)" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M12,7 A5,5 0 0,1 17,12" stroke="var(--butter)" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M17,12 A5,5 0 0,1 12,17" stroke="var(--sky)" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M12,17 A5,5 0 0,1 7,12" stroke="var(--mint-accent)" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg><span class="astpe-pill-label">Google</span></div>
+      <div class="astpe-pill"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="animation:pulse 3s ease-in-out infinite;flex-shrink:0"><circle cx="12" cy="12" r="9" stroke="rgba(244,240,232,0.6)" stroke-width="2" fill="none"/><path d="M7,12 A5,5 0 0,1 12,7" stroke="var(--blush)" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M12,7 A5,5 0 0,1 17,12" stroke="var(--butter)" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M17,12 A5,5 0 0,1 12,17" stroke="var(--sky)" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M12,17 A5,5 0 0,1 7,12" stroke="var(--mint-accent)" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg><span class="astpe-pill-label">Google</span></div>
       <div class="astpe-pill"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="animation:spin-slow 8s linear infinite;flex-shrink:0"><circle cx="12" cy="12" r="3" fill="var(--mint-accent)"/><line x1="12" y1="3" x2="12" y2="7" stroke="var(--mint-accent)" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="17" x2="12" y2="21" stroke="var(--mint-accent)" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="12" x2="7" y2="12" stroke="var(--mint-accent)" stroke-width="2" stroke-linecap="round"/><line x1="17" y1="12" x2="21" y2="12" stroke="var(--mint-accent)" stroke-width="2" stroke-linecap="round"/><line x1="5.6" y1="5.6" x2="8.5" y2="8.5" stroke="var(--mint-accent)" stroke-width="2" stroke-linecap="round"/><line x1="15.5" y1="15.5" x2="18.4" y2="18.4" stroke="var(--mint-accent)" stroke-width="2" stroke-linecap="round"/></svg><span class="astpe-pill-label">ChatGPT</span></div>
       <div class="astpe-pill"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="animation:pulse 2.5s ease-in-out infinite;animation-delay:0.5s;flex-shrink:0"><line x1="12" y1="2" x2="12" y2="22" stroke="var(--sky)" stroke-width="2" stroke-linecap="round"/><line x1="2" y1="12" x2="22" y2="12" stroke="var(--sky)" stroke-width="2" stroke-linecap="round"/><line x1="5" y1="5" x2="19" y2="19" stroke="var(--sky)" stroke-width="2" stroke-linecap="round"/><line x1="19" y1="5" x2="5" y2="19" stroke="var(--sky)" stroke-width="2" stroke-linecap="round"/></svg><span class="astpe-pill-label">Perplexity</span></div>
       <div class="astpe-pill"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" style="animation:float-a 3s ease-in-out infinite;animation-delay:1s;flex-shrink:0"><circle cx="12" cy="12" r="9" stroke="var(--butter)" stroke-width="2" fill="none"/><circle cx="9" cy="10" r="1.2" fill="var(--butter)"/><circle cx="15" cy="10" r="1.2" fill="var(--butter)"/><path d="M9,15 Q12,17 15,15" stroke="var(--butter)" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg><span class="astpe-pill-label">Claude</span></div>
@@ -712,7 +729,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--mint-primary);outli
     <!-- Connector: Left → Center -->
     <div class="astpe-connector">
       <span class="astpe-connector-label">QUERIES</span>
-      <svg width="80" height="40" viewBox="0 0 80 40" fill="none" style="animation:breathe 2s ease-in-out infinite"><path d="M4,20 C20,20 60,20 72,20" stroke="rgba(247,243,235,0.4)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M68,14 L76,20 L68,26" stroke="rgba(247,243,235,0.4)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg width="80" height="40" viewBox="0 0 80 40" fill="none" style="animation:breathe 2s ease-in-out infinite"><path d="M4,20 C20,20 60,20 72,20" stroke="var(--mint-accent)" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.8"/><path d="M68,14 L76,20 L68,26" stroke="var(--mint-accent)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/></svg>
       <div class="astpe-particles"><span class="astpe-particle"></span><span class="astpe-particle"></span><span class="astpe-particle"></span><span class="astpe-particle"></span></div>
     </div>
     <!-- Column 2: ASTPE Engine -->
@@ -721,32 +738,32 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--mint-primary);outli
       <p class="astpe-engine-title">ASTPE Engine</p>
       <svg class="astpe-engine-svg" viewBox="0 0 240 200" fill="none" aria-hidden="true">
         <!-- Pulse rings -->
-        <circle cx="120" cy="100" r="48" fill="none" stroke="var(--mint-accent)" stroke-width="1" opacity="0.3"><animate attributeName="r" from="48" to="72" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.4" to="0" dur="2s" repeatCount="indefinite"/></circle>
-        <circle cx="120" cy="100" r="48" fill="none" stroke="var(--mint-accent)" stroke-width="1" opacity="0.3"><animate attributeName="r" from="48" to="72" dur="2s" begin="1s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.4" to="0" dur="2s" begin="1s" repeatCount="indefinite"/></circle>
+        <circle cx="120" cy="100" r="48" fill="none" stroke="var(--mint-accent)" stroke-width="1.5" opacity="0.5"><animate attributeName="r" from="48" to="72" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.5" to="0" dur="2s" repeatCount="indefinite"/></circle>
+        <circle cx="120" cy="100" r="48" fill="none" stroke="var(--mint-accent)" stroke-width="1.5" opacity="0.5"><animate attributeName="r" from="48" to="72" dur="2s" begin="1s" repeatCount="indefinite"/><animate attributeName="opacity" from="0.5" to="0" dur="2s" begin="1s" repeatCount="indefinite"/></circle>
         <!-- Gear (outer ring with teeth) -->
         <g style="animation:gear-spin 6s linear infinite;transform-origin:120px 100px">
           <path d="M120,64 L124,68 L128,64 L128,72 L136,72 L132,76 L136,80 L128,80 L128,88 L124,84 L120,88 L116,84 L112,88 L112,80 L104,80 L108,76 L104,72 L112,72 L112,64 L116,68 Z" stroke="var(--mint-accent)" stroke-width="2" fill="none" transform="scale(1.8) translate(-53.5,-44.5)"/>
         </g>
         <!-- Inner hub -->
-        <circle cx="120" cy="100" r="16" fill="var(--mint-primary)" stroke="var(--ink)" stroke-width="1.5"/>
-        <text x="120" y="105" text-anchor="middle" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="14" fill="var(--cream)">B</text>
+        <circle cx="120" cy="100" r="16" fill="var(--mint-primary)"/>
+        <text x="120" y="105" text-anchor="middle" font-family="'Space Grotesk',sans-serif" font-weight="700" font-size="14" fill="var(--text-on-dark)">B</text>
         <!-- Orbiting nodes -->
         <g style="animation:orbit 12s linear infinite;--start-angle:0deg;transform-origin:120px 100px">
-          <circle cx="190" cy="100" r="14" fill="var(--cream-dark)" stroke="var(--mint-primary)" stroke-width="2"/>
+          <circle cx="190" cy="100" r="14" fill="rgba(14,48,34,0.9)" stroke="var(--mint-accent)" stroke-width="2"/>
           <circle cx="190" cy="100" r="4" fill="var(--mint-primary)"/>
         </g>
         <g style="animation:orbit 12s linear infinite;--start-angle:90deg;transform-origin:120px 100px">
-          <circle cx="190" cy="100" r="14" fill="var(--cream-dark)" stroke="var(--mint-primary)" stroke-width="2"/>
+          <circle cx="190" cy="100" r="14" fill="rgba(14,48,34,0.9)" stroke="var(--mint-accent)" stroke-width="2"/>
           <circle cx="186" cy="96" r="2" fill="var(--ink)"/><circle cx="194" cy="96" r="2" fill="var(--ink)"/><circle cx="190" cy="104" r="2" fill="var(--ink)"/>
         </g>
         <g style="animation:orbit 12s linear infinite;--start-angle:180deg;transform-origin:120px 100px">
-          <circle cx="190" cy="100" r="14" fill="var(--cream-dark)" stroke="var(--mint-primary)" stroke-width="2"/>
+          <circle cx="190" cy="100" r="14" fill="rgba(14,48,34,0.9)" stroke="var(--mint-accent)" stroke-width="2"/>
           <path d="M185,97 Q190,103 195,97" stroke="var(--mint-primary)" stroke-width="2" fill="none" stroke-linecap="round"/>
           <path d="M183,100 Q185,94 190,97" stroke="var(--mint-primary)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
           <path d="M197,100 Q195,94 190,97" stroke="var(--mint-primary)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
         </g>
         <g style="animation:orbit 12s linear infinite;--start-angle:270deg;transform-origin:120px 100px">
-          <circle cx="190" cy="100" r="14" fill="var(--cream-dark)" stroke="var(--mint-primary)" stroke-width="2"/>
+          <circle cx="190" cy="100" r="14" fill="rgba(14,48,34,0.9)" stroke="var(--mint-accent)" stroke-width="2"/>
           <path d="M185,105 L190,92 L195,105 Z" stroke="var(--mint-primary)" stroke-width="1.5" fill="none" stroke-linejoin="round"/>
         </g>
         <!-- Dashed orbit ring -->
@@ -762,7 +779,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--mint-primary);outli
     <!-- Connector: Center → Right -->
     <div class="astpe-connector">
       <span class="astpe-connector-label">PIPELINE</span>
-      <svg width="80" height="40" viewBox="0 0 80 40" fill="none" style="animation:breathe 2s ease-in-out infinite;animation-delay:0.5s"><path d="M4,20 C20,20 60,20 72,20" stroke="rgba(247,243,235,0.4)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M68,14 L76,20 L68,26" stroke="rgba(247,243,235,0.4)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg width="80" height="40" viewBox="0 0 80 40" fill="none" style="animation:breathe 2s ease-in-out infinite;animation-delay:0.5s"><path d="M4,20 C20,20 60,20 72,20" stroke="var(--mint-accent)" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.8"/><path d="M68,14 L76,20 L68,26" stroke="var(--mint-accent)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/></svg>
       <div class="astpe-particles"><span class="astpe-particle"></span><span class="astpe-particle"></span><span class="astpe-particle"></span><span class="astpe-particle"></span></div>
     </div>
     <!-- Column 3: Pipeline Output -->
@@ -776,127 +793,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--mint-primary);outli
         <p class="astpe-meter-text">$72M+ Pipeline Generated</p>
         <div class="astpe-meter-track"><div class="astpe-meter-fill"></div></div>
       </div>
-    </div>
-  </div>
-</div>
-<!-- OLD-HERO-START -->
-        <g style="animation:float-a 5.5s ease-in-out infinite;animation-delay:1.2s" transform="rotate(-3,85,100)">
-          <rect x="20" y="40" width="150" height="110" rx="6" fill="var(--cream-dark)" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="20" y="40" width="150" height="20" rx="6" fill="var(--cream)" stroke="var(--ink)" stroke-width="2"/>
-          <circle cx="34" cy="50" r="3" fill="var(--blush)"/><circle cx="44" cy="50" r="3" fill="var(--butter)"/><circle cx="54" cy="50" r="3" fill="var(--mint-light)"/>
-          <rect x="34" y="72" width="120" height="8" rx="2" fill="var(--mint-primary)"/>
-          <line x1="34" y1="90" x2="140" y2="90" stroke="var(--warm-gray)" stroke-width="1.5" opacity="0.4" stroke-linecap="round"/>
-          <line x1="34" y1="100" x2="130" y2="100" stroke="var(--warm-gray)" stroke-width="1.5" opacity="0.3" stroke-linecap="round"/>
-          <line x1="34" y1="110" x2="125" y2="110" stroke="var(--warm-gray)" stroke-width="1.5" opacity="0.25" stroke-linecap="round"/>
-          <line x1="34" y1="120" x2="120" y2="120" stroke="var(--warm-gray)" stroke-width="1.5" opacity="0.2" stroke-linecap="round"/>
-        </g>
-        <!-- Browser Window 2 - Bar Chart -->
-        <g style="animation:float-a 5.5s ease-in-out infinite;animation-delay:1.9s">
-          <rect x="50" y="130" width="150" height="110" rx="6" fill="var(--cream-dark)" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="50" y="130" width="150" height="20" rx="6" fill="var(--cream)" stroke="var(--ink)" stroke-width="2"/>
-          <circle cx="64" cy="140" r="3" fill="var(--blush)"/><circle cx="74" cy="140" r="3" fill="var(--butter)"/><circle cx="84" cy="140" r="3" fill="var(--mint-light)"/>
-          <rect x="75" y="210" width="16" height="18" rx="2" fill="var(--mint-primary)" stroke="var(--ink)" stroke-width="1.5"/>
-          <rect x="98" y="196" width="16" height="32" rx="2" fill="var(--mint-accent)" stroke="var(--ink)" stroke-width="1.5"/>
-          <rect x="121" y="186" width="16" height="42" rx="2" fill="var(--sky)" stroke="var(--ink)" stroke-width="1.5"/>
-          <rect x="144" y="174" width="16" height="54" rx="2" fill="var(--butter)" stroke="var(--ink)" stroke-width="1.5"/>
-          <path d="M80,215 C100,200 120,185 155,170" stroke="var(--blush)" stroke-width="2" fill="none" stroke-linecap="round"/>
-        </g>
-        <!-- Browser Window 3 - Cluster -->
-        <g style="animation:float-a 5.5s ease-in-out infinite;animation-delay:2.6s" transform="rotate(2,90,280)">
-          <rect x="10" y="220" width="140" height="100" rx="6" fill="var(--cream-dark)" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="10" y="220" width="140" height="20" rx="6" fill="var(--cream)" stroke="var(--ink)" stroke-width="2"/>
-          <circle cx="24" cy="230" r="3" fill="var(--blush)"/><circle cx="34" cy="230" r="3" fill="var(--butter)"/><circle cx="44" cy="230" r="3" fill="var(--mint-light)"/>
-          <circle cx="80" cy="272" r="12" fill="var(--mint-primary)" stroke="var(--ink)" stroke-width="2"/>
-          <circle cx="52" cy="258" r="6" fill="var(--sky)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="108" cy="258" r="6" fill="var(--butter)" stroke="var(--ink)" stroke-width="1.5"/>
-          <circle cx="52" cy="290" r="6" fill="var(--mint-light)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="108" cy="290" r="6" fill="var(--blush)" stroke="var(--ink)" stroke-width="1.5"/>
-          <circle cx="80" cy="300" r="5" fill="var(--cream)" stroke="var(--ink)" stroke-width="1.5"/><circle cx="124" cy="274" r="5" fill="var(--mint-accent)" stroke="var(--ink)" stroke-width="1.5"/>
-          <line x1="70" y1="264" x2="56" y2="260" stroke="var(--ink)" stroke-width="1.5"/><line x1="90" y1="264" x2="104" y2="260" stroke="var(--ink)" stroke-width="1.5"/>
-          <line x1="72" y1="280" x2="56" y2="288" stroke="var(--ink)" stroke-width="1.5"/><line x1="88" y1="280" x2="104" y2="288" stroke="var(--ink)" stroke-width="1.5"/>
-          <line x1="80" y1="284" x2="80" y2="295" stroke="var(--ink)" stroke-width="1.5"/><line x1="92" y1="274" x2="119" y2="274" stroke="var(--ink)" stroke-width="1.5"/>
-          <!-- flag on satellite -->
-          <line x1="108" y1="252" x2="108" y2="244" stroke="var(--ink)" stroke-width="1" stroke-linecap="round"/><rect x="108" y="244" width="10" height="6" rx="1" fill="var(--mint-accent)" stroke="var(--ink)" stroke-width="1"/>
-        </g>
-
-        <!-- CENTER: Isometric Platform -->
-        <g>
-          <!-- Bottom step -->
-          <path d="M230,260 L330,200 L430,260 L330,320 Z" fill="var(--mint-light)" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M230,260 L330,320 L330,340 L230,280 Z" fill="var(--mint-primary)" opacity="0.5" stroke="var(--ink)" stroke-width="2"/>
-          <path d="M330,320 L430,260 L430,280 L330,340 Z" fill="var(--mint-primary)" opacity="0.3" stroke="var(--ink)" stroke-width="2"/>
-          <!-- Top step -->
-          <path d="M270,235 L330,205 L390,235 L330,265 Z" fill="var(--mint-light)" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M270,235 L330,265 L330,280 L270,250 Z" fill="var(--mint-primary)" opacity="0.5" stroke="var(--ink)" stroke-width="2"/>
-          <path d="M330,265 L390,235 L390,250 L330,280 Z" fill="var(--mint-primary)" opacity="0.3" stroke="var(--ink)" stroke-width="2"/>
-        </g>
-        <!-- Magnifying Glass on platform -->
-        <g>
-          <g style="animation:spin-slow 18s linear infinite;transform-origin:330px 185px">
-            <circle cx="330" cy="185" r="28" fill="rgba(200,240,220,0.25)" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>
-            <!-- Upward arrow inside lens -->
-            <path d="M330,195 L330,178" stroke="var(--mint-primary)" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M324,184 L330,176 L336,184" stroke="var(--mint-primary)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-          <line x1="350" y1="205" x2="368" y2="223" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
-        </g>
-
-        <!-- RIGHT: Pipeline Output -->
-        <!-- Butter cube base -->
-        <path d="M465,260 L490,247 L515,260 L490,273 Z" fill="var(--butter)" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M465,260 L490,273 L490,283 L465,270 Z" fill="var(--butter)" opacity="0.7" stroke="var(--ink)" stroke-width="1.5"/>
-        <path d="M490,273 L515,260 L515,270 L490,283 Z" fill="var(--butter)" opacity="0.4" stroke="var(--ink)" stroke-width="1.5"/>
-        <!-- Large sky sphere -->
-        <g style="animation:float-b 4.5s ease-in-out infinite">
-          <circle cx="490" cy="225" r="28" fill="var(--sky)" stroke="var(--ink)" stroke-width="2"/>
-          <ellipse cx="480" cy="213" rx="6" ry="4" fill="var(--cream)" opacity="0.65"/>
-        </g>
-        <!-- Medium mint sphere -->
-        <g style="animation:float-a 3.2s ease-in-out infinite;animation-delay:0.8s">
-          <circle cx="545" cy="225" r="16" fill="var(--mint-accent)" opacity="0.8" stroke="var(--ink)" stroke-width="2"/>
-          <ellipse cx="540" cy="218" rx="3.5" ry="2.5" fill="var(--cream)" opacity="0.65"/>
-        </g>
-        <!-- Small cream sphere -->
-        <g style="animation:float-a 2.8s ease-in-out infinite;animation-delay:1.6s">
-          <circle cx="530" cy="190" r="10" fill="var(--cream)" stroke="var(--ink)" stroke-width="2"/>
-          <ellipse cx="527" cy="186" rx="2" ry="1.5" fill="var(--cream)" opacity="0.65"/>
-        </g>
-        <!-- Curved arrow from platform to spheres -->
-        <path d="M430,240 C450,220 465,215 478,210" stroke="var(--cream)" stroke-width="2" opacity="0.7" fill="none" stroke-linecap="round"/>
-        <path d="M473,205 L480,210 L472,215" stroke="var(--cream)" stroke-width="2" opacity="0.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <!-- Avatar circle -->
-        <g style="animation:sway 4s ease-in-out infinite;animation-delay:0.5s;transform-origin:555px 160px">
-          <circle cx="555" cy="160" r="20" fill="var(--butter)" stroke="var(--gold)" stroke-width="2" stroke-dasharray="4 3"/>
-          <circle cx="549" cy="155" r="2" fill="var(--ink)"/><circle cx="561" cy="155" r="2" fill="var(--ink)"/>
-          <path d="M549,164 C552,168 558,168 561,164" stroke="var(--ink)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-        </g>
-
-        <!-- Dashed connectors -->
-        <line x1="190" y1="230" x2="230" y2="250" class="dashed-march" stroke="var(--ink)" stroke-width="1.5" fill="none"/>
-        <line x1="430" y1="255" x2="465" y2="255" class="dashed-march" stroke="var(--ink)" stroke-width="1.5" fill="none"/>
-
-        <!-- Floating doodles -->
-        <g style="animation:float-a 2.2s ease-in-out infinite;animation-delay:0.3s" opacity="0.3">
-          <path d="M25,20 L28,10 L31,20 L21,15 L35,15 Z" fill="var(--gold)" stroke="var(--ink)" stroke-width="1"/>
-        </g>
-        <g style="animation:float-a 2.2s ease-in-out infinite;animation-delay:1.5s" opacity="0.25">
-          <path d="M555,310 L558,300 L561,310 L551,305 L565,305 Z" fill="var(--mint-accent)" stroke="var(--ink)" stroke-width="1"/>
-        </g>
-        <g style="animation:sway 3s ease-in-out infinite;animation-delay:0.7s" opacity="0.3" transform="translate(15,340)">
-          <circle cx="10" cy="10" r="3" fill="var(--mint-light)" stroke="var(--ink)" stroke-width="1"/>
-          <circle cx="3" cy="5" r="1.5" fill="var(--mint-accent)" stroke="var(--ink)" stroke-width="0.8"/>
-          <circle cx="17" cy="5" r="1.5" fill="var(--mint-accent)" stroke="var(--ink)" stroke-width="0.8"/>
-          <circle cx="6" cy="17" r="1.5" fill="var(--mint-accent)" stroke="var(--ink)" stroke-width="0.8"/>
-          <circle cx="14" cy="17" r="1.5" fill="var(--mint-accent)" stroke="var(--ink)" stroke-width="0.8"/>
-          <circle cx="10" cy="3" r="1.5" fill="var(--mint-accent)" stroke="var(--ink)" stroke-width="0.8"/>
-        </g>
-        <path d="M460,330 C465,325 470,335 475,328" stroke="var(--warm-gray)" stroke-width="1.5" fill="none" opacity="0.25" stroke-linecap="round" style="animation:float-a 2.5s ease-in-out infinite;animation-delay:1.8s"/>
-        <circle cx="220" cy="20" r="2" fill="var(--ink)" opacity="0.15"/>
-        <circle cx="400" cy="350" r="1.5" fill="var(--ink)" opacity="0.15"/>
-        <circle cx="500" cy="140" r="1.5" fill="var(--ink)" opacity="0.12"/>
-        <!-- Cursor doodle -->
-        <g style="animation:float-a 2.5s ease-in-out infinite;animation-delay:2s" opacity="0.25">
-          <path d="M440,40 L440,58 L448,54 L452,62 L456,60 L452,52 L460,51 Z" fill="var(--cream)" stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"/>
-        </g>
-      </svg>
     </div>
   </div>
 </div>
@@ -950,7 +846,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--mint-primary);outli
 <!-- ===== PAIN POINTS ===== -->
 <section class="pain-sec">
 <div class="container">
-  <div class="pain-header reveal" style="--i:0">
+  <div class="section-header pain-header reveal" style="--i:0">
     <p class="f-eye">OUTDATED SEO</p>
     <h2 class="f-h2">Your Current SEO Strategy Has an <span class="underline-word">Expiration Date<svg class="ul-svg" viewBox="0 0 180 14" preserveAspectRatio="none" aria-hidden="true"><path class="draw-path" style="--len:320;--d:400ms" d="M2,10 C36,3 80,13 120,7 C155,2 165,12 178,8" stroke="var(--mint-accent)" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></span></h2>
   </div>
@@ -1185,7 +1081,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--mint-primary);outli
 <!-- ===== CASE STUDY ===== -->
 <section class="case-sec" id="case">
 <div class="container">
-  <div class="case-header reveal" style="--i:0">
+  <div class="section-header case-header reveal" style="--i:0">
     <p class="f-eye">FEATURED CASE STUDY</p>
     <h2 class="f-h2">8x lead growth. 35% lower CAC. $50M in revenue.</h2>
     <p class="f-body" style="color:var(--warm-gray);margin:0 auto">How an influencer marketing platform turned search into their #1 pipeline channel.</p>
@@ -1695,9 +1591,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--mint-primary);outli
 <section class="final-cta-sec">
 <div class="container">
   <div class="final-cta-inner">
-    <p class="f-eye reveal" style="--i:0;color:rgba(247,243,235,0.55)">GET STARTED</p>
+    <p class="f-eye reveal" style="--i:0;color:rgba(244,240,232,0.55)">GET STARTED</p>
     <h2 class="f-h2 reveal" style="--i:1">Ready to Turn<br><span class="underline-word">Search<svg class="ul-svg" viewBox="0 0 180 14" preserveAspectRatio="none" aria-hidden="true"><path class="draw-path" style="--len:320;--d:200ms" d="M2,10 C36,3 80,13 120,7 C155,2 165,12 178,8" stroke="var(--mint-accent)" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></span> Into Pipeline?</h2>
-    <p class="f-body reveal" style="--i:2;color:rgba(247,243,235,0.8);margin:0 auto 40px;text-align:center">Stop chasing rankings your CFO ignores. Start generating revenue from organic.</p>
+    <p class="f-body reveal" style="--i:2;color:rgba(244,240,232,0.8);margin:0 auto 40px;text-align:center">Stop chasing rankings your CFO ignores. Start generating revenue from organic.</p>
     <div class="final-cta-ctas reveal" style="--i:3">
       <a href="https://calendly.com/hamid-b2bmint/30min" class="btn btn-cream f-btn" target="_blank" rel="noopener">Get Your Pipeline Audit →</a>
       <a href="#" class="btn btn-outline f-btn">Grab the 90-Day SEO Playbook</a>
